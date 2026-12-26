@@ -1,0 +1,38 @@
+{
+  "name": "glyphpress",
+  "version": "0.1.0",
+  "description": "Zero-server, Git-backed, dual-target CMS for GitHub Pages and Geometry OS.",
+  "type": "module",
+  "bin": {
+    "glyphpress": "./dist-cli/cli.js"
+  },
+  "exports": {
+    ".": "./dist-cli/index.js"
+  },
+  "scripts": {
+    "build:cli": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:ghow-demo": "node --experimental-strip-types src/cli.ts build examples/ghow --out examples/ghow/dist",
+    "validate:ghow-demo": "node --experimental-strip-types src/cli.ts validate examples/ghow",
+    "preview:ghow-demo": "node --experimental-strip-types src/cli.ts preview examples/ghow/dist"
+  },
+  "keywords": [
+    "cms",
+    "github-pages",
+    "static-site-generator",
+    "geometry-os",
+    "hilbert-curve",
+    "headless-cms",
+    "git-cms"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

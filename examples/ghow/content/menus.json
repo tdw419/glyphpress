@@ -1,0 +1,11 @@
+[
+  {
+    "id": "main",
+    "title": "Main Menu",
+    "items": [
+      { "label": "Home", "href": "index.html" },
+      { "label": "Missions", "href": "collections/missions.html" },
+      { "label": "Two-Ledger Law", "href": "articles/two-ledger-law.html" }
+    ]
+  }
+]
