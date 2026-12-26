@@ -2,5 +2,6 @@ node_modules/
 dist/
 dist-cli/
 examples/*/dist/
+docs-site/dist/
 .DS_Store
 *.log

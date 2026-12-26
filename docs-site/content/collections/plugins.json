@@ -1,0 +1,101 @@
+[
+  {
+    "id": "webmcp",
+    "title": "WebMCP Agent Tool Surface",
+    "fitScore": 100,
+    "status": "built-in",
+    "origin": "geometry-os-webmcp",
+    "category": "plugins",
+    "summary": "Emits webmcp.json and assets/webmcp.js exposing site collections, articles, Hilbert specs, and SHA-256 VCC verification to visiting AI agents via navigator.modelContext."
+  },
+  {
+    "id": "spatial-map",
+    "title": "Interactive Hilbert Spatial Map",
+    "fitScore": 100,
+    "status": "built-in",
+    "origin": "geometry-os-map",
+    "category": "geometry-os",
+    "summary": "Emits map.html with an interactive Hilbert-curve canvas, curve path overlay, stratum filtering, and click-to-inspect tile VCC SHA-256 HUD."
+  },
+  {
+    "id": "scorecard",
+    "title": "VCC & Operational Health Scorecard",
+    "fitScore": 98,
+    "status": "built-in",
+    "origin": "geometry_os_scorecard.php + geometry_os_certification_page.php",
+    "category": "geometry-os",
+    "summary": "Emits scorecard.html with Hilbert locality metrics, stratum balance, active policy gates, and a live browser Web Crypto SHA-256 verifier."
+  },
+  {
+    "id": "search",
+    "title": "Zero-Server Full-Text Search",
+    "fitScore": 96,
+    "status": "built-in",
+    "origin": "wordpress-core-search + research-document-cpt",
+    "category": "plugins",
+    "summary": "Compiles api/v1/search-index.json and search.html for instant client-side search across articles, categories, and custom collections with keyboard / focus."
+  },
+  {
+    "id": "seo-feeds",
+    "title": "SEO Sitemap & RSS 2.0 Feeds",
+    "fitScore": 95,
+    "status": "built-in",
+    "origin": "yoast-seo + wordpress-core-feeds",
+    "category": "plugins",
+    "summary": "Deterministically emits sitemap.xml, feed.xml (RSS 2.0), robots.txt, and RSS autodiscovery link tags for GitHub Pages sites."
+  },
+  {
+    "id": "import-conversations",
+    "title": "Universal AI Conversation Importer",
+    "fitScore": 94,
+    "status": "cli-importer",
+    "origin": "claude/chatgpt/grok/hermes-conversations + lmstudio-logs",
+    "category": "importers",
+    "summary": "Unifies 6 separate WordPress PHP conversation plugins into one CLI command importing Claude/Hermes JSONL and ChatGPT/Grok Markdown sessions."
+  },
+  {
+    "id": "import-markdown",
+    "title": "Markdown, OpenSpec & Research Importer",
+    "fitScore": 94,
+    "status": "cli-importer",
+    "origin": "openspec-importer + research-document-cpt + research-import-admin",
+    "category": "importers",
+    "summary": "Unifies 3 WordPress research/OpenSpec plugins into one CLI command importing frontmatter Markdown directories into validated articles.json records."
+  },
+  {
+    "id": "ctrm-fact-sheets",
+    "title": "CTRM Verified Fact Sheets",
+    "fitScore": 92,
+    "status": "planned",
+    "origin": "ctrm-fact-sheets + triad_scorer.py",
+    "category": "plugins",
+    "summary": "Collection schema and confidence-meter renderer for verified truth claims, source citations, and stale-fact detection."
+  },
+  {
+    "id": "geometry-tracks",
+    "title": "Multi-Agent Track Board",
+    "fitScore": 88,
+    "status": "planned",
+    "origin": "geometry-tracks.php",
+    "category": "plugins",
+    "summary": "Git-backed track claims collection visualizing multi-agent file ownership and lane status with zero database lock contention."
+  },
+  {
+    "id": "giscus-discussions",
+    "title": "GitHub Discussions Comments & Swarm Join",
+    "fitScore": 86,
+    "status": "planned",
+    "origin": "akismet + geometry_os_swarm_join_page.php",
+    "category": "plugins",
+    "summary": "Zero-spam comments via GitHub Discussions (Giscus) and one-click GitHub Issue/PR onboarding flows."
+  },
+  {
+    "id": "local-geos-bridge",
+    "title": "Optional Local Geometry OS Bridge Panel",
+    "fitScore": 65,
+    "status": "local-bridge",
+    "origin": "geometry-os-daemons + ascii-desktop-control + geometry_os_bridge.php",
+    "category": "geometry-os",
+    "summary": "Client-side opt-in WebSocket widget connecting to localhost:8768 only when a local Geometry OS daemon is running, keeping GitHub Pages 100% static."
+  }
+]

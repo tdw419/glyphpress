@@ -1,0 +1,35 @@
+[
+  {
+    "id": "getting-started",
+    "slug": "getting-started",
+    "title": "Getting Started with GlyphPress",
+    "category": "guides",
+    "summary": "Scaffold, validate, build, and deploy a zero-server GitHub Pages + Geometry OS site in under two minutes.",
+    "body": "## 1. Scaffold or Author Content\n\nGlyphPress reads plain JSON and Markdown from `content/`:\n\n```bash\nnpx glyphpress init my-site --template ghow\nnpx glyphpress validate my-site\nnpx glyphpress build my-site --out my-site/dist\nnpx glyphpress preview my-site/dist\n```\n\n## 2. Enable Built-In Plugins\n\nAdd any combination of built-in plugins to `content/site.json`:\n\n```json\n{\n  \"baseUrl\": \"https://your-user.github.io/your-repo\",\n  \"plugins\": [\"webmcp\", \"spatial-map\", \"scorecard\", \"search\", \"seo-feeds\"]\n}\n```\n\n## 3. Edit Without a Server\n\nOpen `/admin/index.html` on your deployed GitHub Pages site to edit articles, categories, and custom collections with live Hilbert preview, policy validation, and direct Branch+PR publishing via `api.github.com`.\n\n## 4. Host-App Composition (`--portal`)\n\nAlready have a custom frontend at `index.html` (like **The Game to Help Our World**)? Pass `--portal portal.html` so GlyphPress emits its CMS hub at `portal.html` while preserving your app shell at `/`.",
+    "status": "published",
+    "tags": ["quickstart", "cli", "github-pages"],
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "wordpress-plugin-audit",
+    "slug": "wordpress-plugin-audit",
+    "title": "WordPress to GlyphPress Plugin Audit",
+    "category": "plugins",
+    "summary": "A complete review of 21 WordPress plugins + 5 mu-plugins from the Geometry OS WordPress District and classic WordPress essentials.",
+    "body": "## Why Audit the WordPress District?\n\nOur local WordPress installation accumulated **21 custom plugins** and **5 mu-plugins** — powerful ideas trapped behind PHP, MariaDB, and localhost servers. Auditing them against GlyphPress's zero-server GitHub Pages + Geometry OS architecture yielded three clear tiers.\n\n## Tier 1 — Built Into GlyphPress Today\n\n- **`webmcp` (from `geometry-os-webmcp`)**: Exposes `webmcp.json` and `assets/webmcp.js` so visiting AI agents discover collections, articles, Hilbert specs, and live SHA-256 verification via `navigator.modelContext`.\n- **`spatial-map` (from `geometry-os-map`)**: Emits `map.html`, an interactive Hilbert spatial tile explorer with curve path overlay, stratum filtering, and tile VCC HUD.\n- **`scorecard` (from `geometry_os_scorecard.php` + `geometry_os_certification_page.php`)**: Emits `scorecard.html` with Hilbert locality metrics, policy gate summary, and browser Web Crypto SHA-256 verification.\n- **`search` (from WordPress Core Search + `research-document-cpt`)**: Emits `api/v1/search-index.json` + `search.html` for instant client-side full-text search.\n- **`seo-feeds` (from Yoast SEO + WordPress RSS)**: Deterministically emits `sitemap.xml`, `feed.xml` (RSS 2.0), and `robots.txt`.\n- **`glyphpress import conversations`**: Replaces **6 separate PHP plugins** (`claude-conversations`, `chatgpt-conversations`, `claude-web-conversations`, `grok-conversations`, `hermes-conversations`, `lmstudio-logs`) with one zero-dep JSONL/Markdown CLI importer.\n- **`glyphpress import markdown`**: Replaces **3 PHP plugins** (`openspec-importer`, `research-document-cpt`, `research-import-admin`) with one frontmatter Markdown directory importer.\n\n## Tier 2 — Next-Wave Static Extensions\n\n- **`ctrm-fact-sheets`**: Verified claim registry with confidence scores and evidence receipts.\n- **`geometry-tracks`**: Git-backed multi-agent track coordination board.\n- **`giscus-discussions`**: Zero-spam comments via GitHub Discussions + Swarm Join issue/PR templates (replacing `akismet` and `geometry_os_swarm_join_page.php`).\n\n## Tier 3 — Deferred to Local Geometry OS / pxOS\n\nPlugins requiring live local sockets, PTYs, or OS daemons (`geometry-os-daemons`, `geometry-os-llm-router`, `geometry-os-web-terminal`, `ascii-desktop-control`, `geometry-os-swarm-node`, `geometry_os_bridge.php`) belong in local Geometry OS runtime bridges rather than static GitHub Pages builds.",
+    "status": "published",
+    "tags": ["wordpress", "plugins", "architecture"],
+    "updatedAt": "2026-12-26"
+  },
+  {
+    "id": "dual-target-architecture",
+    "slug": "dual-target-architecture",
+    "title": "Dual-Target Architecture: GitHub Pages + Geometry OS",
+    "category": "geometry-os",
+    "summary": "How one validated Git content tree compiles simultaneously into responsive static HTML, headless JSON, WebMCP tools, and Hilbert spatial tiles.",
+    "body": "## One Source of Truth, Two Execution Substrates\n\nEvery `glyphpress build` run executes a deterministic pipeline:\n\n1. **Load & Validate**: Enforces collection schemas, category references, and pluggable policy gates (such as GHOW's Two-Ledger Law).\n2. **Hilbert Spatial Layout**: Groups categories, articles, and collection records along a bijective Hilbert curve (`d2xy` / `xy2d`), encoding Geometry OS semantic strata into RGBA pixels and computing per-tile + manifest VCC SHA-256 hashes.\n3. **Emit Web + API + Admin + Plugins**: Emits static HTML pages, frozen `/api/v1/*.json`, browser `/admin/`, plugin pages (`map.html`, `scorecard.html`, `search.html`, `webmcp.json`, `sitemap.xml`, `feed.xml`), and `geos/pixel_page_spec.json` + `geos/site.glyph`.\n4. **Checksum Everything**: Writes SHA-256 digests for every artifact into `api/v1/manifest.json`.",
+    "status": "published",
+    "tags": ["hilbert", "vcc", "geometry-os"],
+    "updatedAt": "2026-12-26"
+  }
+]

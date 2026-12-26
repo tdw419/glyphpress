@@ -19,11 +19,14 @@ export interface RepoTarget {
   contentDir?: string;
 }
 
+export type BuiltinPluginId = 'webmcp' | 'spatial-map' | 'scorecard' | 'search' | 'seo-feeds';
+
 export interface SiteConfig {
   title: string;
   tagline: string;
   description: string;
   baseUrl?: string;
+  plugins?: string[];
   repo?: RepoTarget;
   theme?: {
     accent?: string;

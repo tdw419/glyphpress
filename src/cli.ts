@@ -5,6 +5,12 @@ import path from 'node:path';
 import { buildSite } from './compiler/build.ts';
 import { loadProject } from './compiler/loader.ts';
 import { validateProject } from './core/validator.ts';
+import {
+  importMarkdownDirectory,
+  mergeArticlesIntoProject,
+  mergeConversationsIntoProject,
+  parseConversationContent,
+} from './importers/index.ts';
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -223,6 +229,8 @@ Usage:
   glyphpress validate [dir]
   glyphpress build [dir] [--out <dir>] [--portal <filename>]
   glyphpress preview [distDir] [--port 4173]
+  glyphpress import markdown <mdDir> --into <projectDir> --category <catId>
+  glyphpress import conversations <file> --into <projectDir> --source <claude|hermes|chatgpt|grok|lmstudio|markdown> --category <catId>
 `);
 }
 
@@ -283,6 +291,52 @@ export async function runCli(argv: string[]): Promise<number> {
     const port = portIdx >= 0 ? Number(rest[portIdx + 1]) || 4173 : 4173;
     startPreviewServer(distDir, port);
     return 0;
+  }
+
+  if (cmd === 'import') {
+    const kind = rest[0];
+    const srcPath = rest[1];
+    const intoIdx = rest.indexOf('--into');
+    const projectDir = intoIdx >= 0 && rest[intoIdx + 1] ? rest[intoIdx + 1]! : '.';
+    const catIdx = rest.indexOf('--category');
+    const category = catIdx >= 0 && rest[catIdx + 1] ? rest[catIdx + 1]! : 'guides';
+
+    if (!srcPath) {
+      console.error('Missing source path for import.');
+      usage();
+      return 1;
+    }
+
+    if (kind === 'markdown') {
+      const articles = await importMarkdownDirectory(srcPath, category);
+      const count = await mergeArticlesIntoProject(projectDir, articles);
+      console.log(`Imported ${count} markdown article(s) into ${path.resolve(projectDir, 'content/articles.json')}`);
+      return 0;
+    }
+
+    if (kind === 'conversations') {
+      const srcIdx = rest.indexOf('--source');
+      const source = (srcIdx >= 0 && rest[srcIdx + 1] ? rest[srcIdx + 1]! : 'markdown') as
+        | 'claude'
+        | 'hermes'
+        | 'chatgpt'
+        | 'grok'
+        | 'lmstudio'
+        | 'markdown';
+      const raw = await readFile(path.resolve(srcPath), 'utf8');
+      const record = parseConversationContent(raw, {
+        fileName: path.basename(srcPath),
+        source,
+        category,
+      });
+      await mergeConversationsIntoProject(projectDir, [record]);
+      console.log(`Imported conversation "${record.id}" into ${path.resolve(projectDir, 'content/collections/conversations.json')}`);
+      return 0;
+    }
+
+    console.error(`Unknown import kind: ${String(kind)}`);
+    usage();
+    return 1;
   }
 
   console.error(`Unknown command: ${cmd}`);

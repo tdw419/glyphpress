@@ -34,7 +34,22 @@ glyphpress init <dir> [--template starter|ghow]
 glyphpress validate [dir]
 glyphpress build [dir] [--out dist] [--portal portal.html]
 glyphpress preview [distDir] [--port 4173]
+glyphpress import markdown <mdDir> --into <projectDir> --category <catId>
+glyphpress import conversations <file> --into <projectDir> --source <claude|hermes|chatgpt|grok|lmstudio|markdown> --category <catId>
 ```
+
+## Built-In Plugins (`site.json` → `"plugins": [...]`)
+
+- **`webmcp`** (*from `geometry-os-webmcp`*) — emits `webmcp.json` + `assets/webmcp.js` registering site query & VCC tools via `navigator.modelContext`
+- **`spatial-map`** (*from `geometry-os-map`*) — emits `map.html`, an interactive Hilbert-curve canvas with stratum filtering and tile VCC inspector
+- **`scorecard`** (*from `geometry_os_scorecard.php` + `geometry_os_certification_page.php`*) — emits `scorecard.html` with Hilbert locality metrics and live Web Crypto SHA-256 verification
+- **`search`** (*from WP Core Search + `research-document-cpt`*) — emits `api/v1/search-index.json` + `search.html` for instant zero-server full-text search
+- **`seo-feeds`** (*from Yoast SEO + WP Feeds*) — emits `sitemap.xml`, `feed.xml` (RSS 2.0), and `robots.txt`
+
+## Live Sites
+
+- **GlyphPress Docs (dogfooded)**: https://tdw419.github.io/glyphpress/
+- **The Game to Help Our World**: https://tdw419.github.io/the-game-to-help-our-world/
 
 ## Emitted Artifacts (`dist/`)
 

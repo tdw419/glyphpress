@@ -1,0 +1,23 @@
+[
+  {
+    "id": "hero-glyphpress",
+    "title": "GlyphPress Hero",
+    "type": "hero",
+    "position": "top",
+    "enabled": true,
+    "config": {
+      "heading": "GlyphPress — The Screen is the Hard Drive, Git is the Database",
+      "subheading": "Zero-server CMS replacing PHP/MySQL stacks with a deterministic dual-target compiler: static GitHub Pages + WebMCP + /admin + Geometry OS Hilbert tiles."
+    }
+  },
+  {
+    "id": "spatial-hud-main",
+    "title": "Spatial Substrate HUD",
+    "type": "stats",
+    "position": "spatial-hud",
+    "enabled": true,
+    "config": {
+      "note": "Dogfooded site compiled by GlyphPress with all 5 built-in plugins active."
+    }
+  }
+]

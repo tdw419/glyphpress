@@ -1,0 +1,53 @@
+{
+  "name": "plugins",
+  "title": "Plugin & Extension Registry",
+  "description": "WordPress & Geometry OS plugins curated and ported for zero-server GlyphPress sites.",
+  "idField": "id",
+  "fields": {
+    "id": {
+      "type": "string",
+      "label": "Plugin ID",
+      "required": true,
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "label": "Plugin Name",
+      "required": true,
+      "role": "title",
+      "minLength": 3
+    },
+    "fitScore": {
+      "type": "integer",
+      "label": "Zero-Server Fit (1–100)",
+      "required": true,
+      "role": "weight",
+      "min": 1,
+      "max": 100
+    },
+    "status": {
+      "type": "enum",
+      "label": "Status",
+      "required": true,
+      "role": "badge",
+      "values": ["built-in", "cli-importer", "planned", "local-bridge"]
+    },
+    "origin": {
+      "type": "string",
+      "label": "WordPress Origin",
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "label": "Category",
+      "required": true,
+      "role": "category"
+    },
+    "summary": {
+      "type": "string",
+      "label": "Summary",
+      "required": true,
+      "role": "body"
+    }
+  }
+}

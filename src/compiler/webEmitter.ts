@@ -131,14 +131,15 @@ footer { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--p
 `;
 }
 
-function layoutHtml(opts: {
+export function renderLayoutHtml(opts: {
   project: CmsProject;
   title: string;
   depthPrefix: string;
   bodyHtml: string;
   extraScript?: string;
+  extraHead?: string;
 }): string {
-  const { project, title, depthPrefix, bodyHtml, extraScript } = opts;
+  const { project, title, depthPrefix, bodyHtml, extraScript, extraHead } = opts;
   const mainMenu = project.menus.find((m) => m.id === 'main') ?? project.menus[0];
   const navLinks = (mainMenu?.items ?? [])
     .map((item) => {
@@ -157,6 +158,7 @@ function layoutHtml(opts: {
   <title>${escapeHtml(title)} — ${escapeHtml(project.site.title)}</title>
   <meta name="description" content="${escapeHtml(project.site.description)}">
   <link rel="stylesheet" href="${depthPrefix}assets/style.css">
+  ${extraHead ?? ''}
 </head>
 <body>
   <div class="shell">
@@ -221,6 +223,8 @@ function renderCollectionCard(
 export interface WebEmitOptions {
   /** Output filename for the generated CMS portal page (defaults to "index.html"). */
   portalFileName?: string;
+  /** Optional builder returning extra <head> tags for a given relative depthPrefix. */
+  extraHeadForDepth?: (depthPrefix: string) => string;
 }
 
 /**
@@ -233,6 +237,7 @@ export function emitWebFiles(
 ): EmittedFile[] {
   const portalFile = options?.portalFileName?.replace(/^\/+/, '') || 'index.html';
   const backLabel = portalFile === 'index.html' ? '&larr; Back home' : '&larr; Back to hub';
+  const headFor = options?.extraHeadForDepth ?? (() => '');
   const files: EmittedFile[] = [];
   const catMap = new Map<string, Category>();
   for (const c of project.categories) catMap.set(c.id, c);
@@ -338,12 +343,13 @@ export function emitWebFiles(
 
   files.push({
     relativePath: portalFile,
-    content: layoutHtml({
+    content: renderLayoutHtml({
       project,
       title: portalFile === 'index.html' ? 'Home' : 'Hub',
       depthPrefix: './',
       bodyHtml: indexBody,
       extraScript: hilbertPreviewScript,
+      extraHead: headFor('./'),
     }),
   });
 
@@ -360,11 +366,12 @@ export function emitWebFiles(
 
     files.push({
       relativePath: `articles/${art.slug}.html`,
-      content: layoutHtml({
+      content: renderLayoutHtml({
         project,
         title: art.title,
         depthPrefix: '../',
         bodyHtml: body,
+        extraHead: headFor('../'),
       }),
     });
   }
@@ -408,11 +415,12 @@ export function emitWebFiles(
 
     files.push({
       relativePath: `categories/${cat.id}.html`,
-      content: layoutHtml({
+      content: renderLayoutHtml({
         project,
         title: cat.title,
         depthPrefix: '../',
         bodyHtml: body,
+        extraHead: headFor('../'),
       }),
     });
   }
@@ -460,12 +468,13 @@ export function emitWebFiles(
 
     files.push({
       relativePath: `collections/${colName}.html`,
-      content: layoutHtml({
+      content: renderLayoutHtml({
         project,
         title: schema.title,
         depthPrefix: '../',
         bodyHtml: body,
         extraScript: filterScript,
+        extraHead: headFor('../'),
       }),
     });
   }

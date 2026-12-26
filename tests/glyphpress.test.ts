@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -8,8 +8,10 @@ import { loadProject } from '../src/compiler/loader.ts';
 import { d2xy, minHilbertOrder, stratumToRgba, xy2d } from '../src/core/hilbert.ts';
 import { renderMarkdown } from '../src/core/markdown.ts';
 import { validateProject } from '../src/core/validator.ts';
+import { importMarkdownDirectory, parseConversationContent } from '../src/importers/index.ts';
 
 const GHOW_EXAMPLE = path.resolve(import.meta.dirname, '../examples/ghow');
+const DOCS_SITE = path.resolve(import.meta.dirname, '../docs-site');
 
 describe('Hilbert curve spatial mapper', () => {
   it('is bijective and preserves unit-step locality across orders 1..5', () => {
@@ -173,6 +175,109 @@ describe('CLI end-to-end (init -> validate -> build)', () => {
         'utf8',
       );
       expect(workflow).toContain('actions/deploy-pages@v4');
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('Built-in plugins & GlyphPress official docs-site', () => {
+  it('emits webmcp, spatial-map, scorecard, search, and seo-feeds artifacts cleanly', async () => {
+    const outDir = await mkdtemp(path.join(tmpdir(), 'glyphpress-docs-'));
+    try {
+      const report = await buildSite({
+        projectRoot: DOCS_SITE,
+        outDir,
+        generatedAt: '2026-12-26T00:00:00.000Z',
+      });
+
+      for (const rel of [
+        'index.html',
+        'webmcp.json',
+        'assets/webmcp.js',
+        'map.html',
+        'scorecard.html',
+        'search.html',
+        'api/v1/search-index.json',
+        'sitemap.xml',
+        'feed.xml',
+        'robots.txt',
+        'collections/plugins.html',
+        'articles/wordpress-plugin-audit.html',
+        'geos/pixel_page_spec.json',
+        'geos/site.glyph',
+      ]) {
+        expect(report.files).toContain(rel);
+      }
+
+      const indexHtml = await readFile(path.join(outDir, 'index.html'), 'utf8');
+      expect(indexHtml).toContain('assets/webmcp.js');
+      expect(indexHtml).toContain('feed.xml');
+
+      const sitemap = await readFile(path.join(outDir, 'sitemap.xml'), 'utf8');
+      expect(sitemap).toContain('https://tdw419.github.io/glyphpress/map.html');
+      expect(sitemap).toContain('https://tdw419.github.io/glyphpress/scorecard.html');
+
+      const webmcp = JSON.parse(await readFile(path.join(outDir, 'webmcp.json'), 'utf8'));
+      expect(webmcp.schema).toBe('glyphpress-webmcp/v1');
+      expect(webmcp.tools.map((t: { name: string }) => t.name)).toContain('glyphpress_verify_vcc');
+
+      const searchIdx = JSON.parse(
+        await readFile(path.join(outDir, 'api/v1/search-index.json'), 'utf8'),
+      );
+      expect(searchIdx.length).toBeGreaterThan(10);
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('Importers (Markdown/OpenSpec + AI Conversations)', () => {
+  it('imports frontmatter Markdown docs and JSONL/Markdown AI conversations cleanly', async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'glyphpress-import-'));
+    try {
+      const mdDir = path.join(dir, 'notes');
+      await mkdir(mdDir, { recursive: true });
+      await writeFile(
+        path.join(mdDir, 'spec-alpha.md'),
+        `---\ntitle: Spec Alpha\ntags: [openspec, geos]\ndate: 2026-12-26\n---\n\n# Spec Alpha\n\nDeterministic Hilbert layout.\n`,
+      );
+
+      const articles = await importMarkdownDirectory(mdDir, 'guides');
+      expect(articles).toHaveLength(1);
+      expect(articles[0]!.slug).toBe('spec-alpha');
+      expect(articles[0]!.tags).toEqual(['openspec', 'geos']);
+
+      const conv = parseConversationContent(
+        `${JSON.stringify({ role: 'user', content: 'Build GlyphPress plugins' })}\n${JSON.stringify({ role: 'assistant', content: 'Done!' })}\n`,
+        { fileName: 'session-01.jsonl', source: 'claude', category: 'guides' },
+      );
+      expect(conv.id).toBe('session-01');
+      expect(conv.turns).toBe(2);
+      expect(conv.source).toBe('claude');
+
+      // End-to-end CLI import into a fresh starter project
+      const siteDir = path.join(dir, 'site');
+      expect(await runCli(['init', siteDir])).toBe(0);
+      expect(
+        await runCli(['import', 'markdown', mdDir, '--into', siteDir, '--category', 'guides']),
+      ).toBe(0);
+      const convFile = path.join(dir, 'hermes.jsonl');
+      await writeFile(convFile, `${JSON.stringify({ role: 'user', content: 'Hello Hermes' })}\n`);
+      expect(
+        await runCli([
+          'import',
+          'conversations',
+          convFile,
+          '--into',
+          siteDir,
+          '--source',
+          'hermes',
+          '--category',
+          'guides',
+        ]),
+      ).toBe(0);
+      expect(await runCli(['validate', siteDir])).toBe(0);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

@@ -1,0 +1,21 @@
+{
+  "title": "GlyphPress",
+  "tagline": "Zero-server, Git-backed, dual-target CMS for GitHub Pages & Geometry OS",
+  "description": "Compile Git JSON + Markdown into static GitHub Pages websites, frozen /api/v1/* APIs, WebMCP agent tools, /admin browser CMS, and Hilbert-mapped Geometry OS spatial tiles.",
+  "baseUrl": "https://tdw419.github.io/glyphpress",
+  "plugins": ["webmcp", "spatial-map", "scorecard", "search", "seo-feeds"],
+  "repo": {
+    "owner": "tdw419",
+    "name": "glyphpress",
+    "branch": "main",
+    "contentDir": "docs-site/content"
+  },
+  "theme": {
+    "accent": "#22d3ee",
+    "mode": "dark"
+  },
+  "policies": {
+    "requireValidCategoryRefs": true,
+    "bannedVocabulary": []
+  }
+}

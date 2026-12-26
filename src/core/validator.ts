@@ -9,6 +9,7 @@ import type {
 const VALID_STRATA = new Set<StratumColor>(['cyan', 'purple', 'green', 'amber', 'gray']);
 const VALID_POSITIONS = new Set(['top', 'main', 'sidebar', 'footer', 'spatial-hud']);
 const VALID_MODULE_TYPES = new Set(['hero', 'stats', 'markdown', 'giscus', 'collection-grid']);
+const KNOWN_BUILTIN_PLUGINS = new Set(['webmcp', 'spatial-map', 'scorecard', 'search', 'seo-feeds']);
 
 function pushError(issues: ValidationIssue[], code: string, path: string, message: string): void {
   issues.push({ severity: 'error', code, path, message });
@@ -146,6 +147,18 @@ export function validateProject(project: CmsProject): ValidationResult {
   }
   if (!project.site.tagline?.trim()) {
     pushWarning(issues, 'SITE_TAGLINE_EMPTY', 'site.tagline', 'Site tagline is empty');
+  }
+  if (project.site.plugins) {
+    project.site.plugins.forEach((pluginId, idx) => {
+      if (!KNOWN_BUILTIN_PLUGINS.has(pluginId)) {
+        pushWarning(
+          issues,
+          'UNKNOWN_PLUGIN',
+          `site.plugins[${idx}]`,
+          `Unknown built-in plugin "${pluginId}" (known: ${[...KNOWN_BUILTIN_PLUGINS].join(', ')})`,
+        );
+      }
+    });
   }
 
   // 2. Categories

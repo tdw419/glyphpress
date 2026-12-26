@@ -6,7 +6,8 @@ import { validateProject } from '../core/validator.ts';
 import { emitAdminFiles } from './adminEmitter.ts';
 import { buildGlyphManifest, buildPixelPageSpec } from './geosEmitter.ts';
 import { loadProject } from './loader.ts';
-import { emitWebFiles, type EmittedFile } from './webEmitter.ts';
+import { emitWebFiles, renderLayoutHtml, type EmittedFile } from './webEmitter.ts';
+import { resolvePlugins, type GlyphPressPlugin } from '../plugins/index.ts';
 
 export interface BuildOptions {
   projectRoot: string;
@@ -17,6 +18,8 @@ export interface BuildOptions {
   portalFileName?: string;
   /** Extra host-app files to emit into outDir and include in api/v1/manifest.json checksums. */
   extraFiles?: EmittedFile[];
+  /** Additional custom plugins to execute alongside those listed in site.json. */
+  plugins?: GlyphPressPlugin[];
 }
 
 export interface BuildReport {
@@ -53,16 +56,47 @@ export async function buildSite(options: BuildOptions): Promise<BuildReport> {
   const pixelSpec = buildPixelPageSpec(project, options.generatedAt, portalFileName);
   const glyphManifest = buildGlyphManifest(pixelSpec);
 
+  const activePlugins = [
+    ...resolvePlugins(project.site.plugins),
+    ...(options.plugins ?? []),
+  ];
+  const extraHeadForDepth = (depthPrefix: string): string =>
+    activePlugins
+      .map((p) => p.headInject?.(depthPrefix) ?? '')
+      .filter(Boolean)
+      .join('\n  ');
+
   const fileMap = new Map<string, EmittedFile>();
   const register = (file: EmittedFile) => {
     fileMap.set(file.relativePath, file);
   };
 
-  for (const f of emitWebFiles(project, pixelSpec, { portalFileName })) register(f);
+  for (const f of emitWebFiles(project, pixelSpec, { portalFileName, extraHeadForDepth })) register(f);
   for (const f of emitAdminFiles(project)) register(f);
   register({ relativePath: 'geos/pixel_page_spec.json', content: JSON.stringify(pixelSpec, null, 2) + '\n' });
   register({ relativePath: 'geos/site.glyph', content: glyphManifest });
   register({ relativePath: '.nojekyll', content: '' });
+
+  const baseUrl = (project.site.baseUrl ?? '').replace(/\/+$/, '');
+  for (const plugin of activePlugins) {
+    const emitted = plugin.emit({
+      project,
+      pixelSpec,
+      portalFileName,
+      baseUrl,
+      renderPage: (opts) =>
+        renderLayoutHtml({
+          project,
+          title: opts.title,
+          depthPrefix: opts.depthPrefix ?? './',
+          bodyHtml: opts.bodyHtml,
+          extraScript: opts.extraScript,
+          extraHead: extraHeadForDepth(opts.depthPrefix ?? './'),
+        }),
+    });
+    for (const f of emitted) register(f);
+  }
+
   for (const f of options.extraFiles ?? []) register(f);
 
   const allFiles = [...fileMap.values()];

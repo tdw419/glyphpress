@@ -1,0 +1,14 @@
+[
+  {
+    "id": "main",
+    "title": "Main Navigation",
+    "items": [
+      { "label": "Home", "href": "index.html" },
+      { "label": "Plugins", "href": "collections/plugins.html" },
+      { "label": "Spatial Map", "href": "map.html" },
+      { "label": "Scorecard", "href": "scorecard.html" },
+      { "label": "Search", "href": "search.html" },
+      { "label": "WP Audit", "href": "articles/wordpress-plugin-audit.html" }
+    ]
+  }
+]

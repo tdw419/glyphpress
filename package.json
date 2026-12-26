@@ -15,7 +15,10 @@
     "test": "vitest run",
     "build:ghow-demo": "node --experimental-strip-types src/cli.ts build examples/ghow --out examples/ghow/dist",
     "validate:ghow-demo": "node --experimental-strip-types src/cli.ts validate examples/ghow",
-    "preview:ghow-demo": "node --experimental-strip-types src/cli.ts preview examples/ghow/dist"
+    "preview:ghow-demo": "node --experimental-strip-types src/cli.ts preview examples/ghow/dist",
+    "build:docs-site": "node --experimental-strip-types src/cli.ts build docs-site --out docs-site/dist",
+    "validate:docs-site": "node --experimental-strip-types src/cli.ts validate docs-site",
+    "preview:docs-site": "node --experimental-strip-types src/cli.ts preview docs-site/dist"
   },
   "keywords": [
     "cms",

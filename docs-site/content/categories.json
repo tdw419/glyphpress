@@ -1,0 +1,34 @@
+[
+  {
+    "id": "plugins",
+    "title": "Built-In Plugins",
+    "description": "Zero-server extensions ported from WordPress & Geometry OS.",
+    "stratum": "cyan",
+    "icon": "🧩",
+    "order": 1
+  },
+  {
+    "id": "importers",
+    "title": "Content Importers",
+    "description": "CLI pipelines turning Markdown, OpenSpec, and AI conversation logs into validated collections.",
+    "stratum": "purple",
+    "icon": "📥",
+    "order": 2
+  },
+  {
+    "id": "geometry-os",
+    "title": "Geometry OS Substrate",
+    "description": "Hilbert-curve locality, semantic strata RGBA, and Visual Consistency Contract (VCC) verification.",
+    "stratum": "green",
+    "icon": "🗺️",
+    "order": 3
+  },
+  {
+    "id": "guides",
+    "title": "Guides & Architecture",
+    "description": "Getting started, plugin migration audits, and dual-target hosting.",
+    "stratum": "amber",
+    "icon": "📘",
+    "order": 4
+  }
+]
